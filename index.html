@@ -33,7 +33,6 @@
     overflow-x:hidden;
   }
 
-  /* декоративная сетка на фоне */
   body::before{
     content:"";
     position:fixed;
@@ -55,7 +54,78 @@
     padding:0 24px;
   }
 
-  /* ---------- HEADER / HERO ---------- */
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(10,10,12,.75);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(80,180,242,.15);
+  }
+  .nav-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+    height:64px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .nav-logo{
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--white);
+    text-decoration:none;
+    display:flex;
+    align-items:baseline;
+    gap:4px;
+  }
+  .nav-logo .nt{color:var(--blue)}
+  .nav-links{
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+  .nav-link{
+    position:relative;
+    padding:10px 18px;
+    border-radius:999px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.04em;
+    color:#b9b9c4;
+    text-decoration:none;
+    border:1px solid transparent;
+    transition:all .25s ease;
+    cursor:pointer;
+    background:none;
+  }
+  .nav-link:hover{
+    color:var(--white);
+    background:rgba(80,180,242,.08);
+  }
+  .nav-link.active{
+    color:var(--blue);
+    border-color:var(--border);
+    background:rgba(80,180,242,.1);
+  }
+
+  /* ---------- PAGES ---------- */
+  .page{display:none}
+  .page.active{display:block; animation:pageIn .4s ease}
+  @keyframes pageIn{
+    from{opacity:0; transform:translateY(10px)}
+    to{opacity:1; transform:translateY(0)}
+  }
+
+  /* ---------- HERO ---------- */
   .hero{
     padding:90px 0 70px;
     text-align:center;
@@ -143,14 +213,8 @@
   }
 
   /* ---------- SECTION TITLES ---------- */
-  .section{
-    padding:70px 0;
-  }
-
-  .section-head{
-    text-align:center;
-    margin-bottom:48px;
-  }
+  .section{padding:70px 0}
+  .section-head{text-align:center;margin-bottom:48px}
   .section-head h2{
     font-family:'Oswald',sans-serif;
     font-size:clamp(28px,4vw,42px);
@@ -252,7 +316,6 @@
     line-height:1.6;
   }
 
-  /* тултип-попап */
   .tooltip{
     position:absolute;
     left:16px;
@@ -289,7 +352,7 @@
     transform:rotate(45deg);
   }
 
-  /* ---------- CTA / КАК ПРЕДЛОЖИТЬ ---------- */
+  /* ---------- CTA ---------- */
   .cta{
     position:relative;
     margin:40px 0 90px;
@@ -394,6 +457,158 @@
     text-shadow:0 0 30px rgba(255,217,59,.3);
   }
 
+  /* ---------- NOMINEES PAGE ---------- */
+  .nominee-hero{
+    padding:70px 0 40px;
+    text-align:center;
+  }
+  .nominee-hero h1{
+    font-family:'Oswald',sans-serif;
+    font-size:clamp(36px,7vw,72px);
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    line-height:1;
+  }
+  .nominee-hero h1 span{color:var(--blue)}
+  .nominee-hero p{
+    margin-top:18px;
+    color:#c9c9d1;
+    font-size:clamp(14px,2vw,17px);
+    max-width:640px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.7;
+  }
+
+  .categories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+    gap:24px;
+    padding-bottom:80px;
+  }
+
+  .category{
+    position:relative;
+    background:linear-gradient(160deg, #141419 0%, #0d0d11 100%);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:20px;
+    padding:28px 26px;
+    overflow:hidden;
+    transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  .category::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:2px;
+    background:linear-gradient(90deg, transparent, var(--blue), transparent);
+    opacity:.7;
+  }
+  .category:hover{
+    border-color:var(--border);
+    box-shadow:0 20px 50px -25px rgba(80,180,242,.4);
+  }
+
+  .category-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:22px;
+  }
+  .cat-icon{
+    flex-shrink:0;
+    width:40px;height:40px;
+    border-radius:11px;
+    background:rgba(80,180,242,.12);
+    border:1px solid rgba(80,180,242,.35);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+  }
+  .category h3{
+    font-family:'Oswald',sans-serif;
+    font-size:22px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+  }
+  .category h3 small{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.18em;
+    color:var(--gray);
+    margin-top:2px;
+  }
+
+  .nominee-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .nominee{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:12px 14px;
+    border-radius:12px;
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.05);
+    transition:all .25s ease;
+    animation:nomineeIn .5s ease backwards;
+  }
+  .nominee:hover{
+    background:rgba(80,180,242,.08);
+    border-color:rgba(80,180,242,.3);
+    transform:translateX(4px);
+  }
+  @keyframes nomineeIn{
+    from{opacity:0; transform:translateY(8px)}
+    to{opacity:1; transform:translateY(0)}
+  }
+
+  .nominee-rank{
+    flex-shrink:0;
+    width:30px;height:30px;
+    border-radius:8px;
+    background:rgba(80,180,242,.1);
+    border:1px solid rgba(80,180,242,.25);
+    color:var(--blue);
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .nominee:nth-child(1) .nominee-rank{
+    background:rgba(255,217,59,.14);
+    border-color:rgba(255,217,59,.5);
+    color:#ffd93b;
+    box-shadow:0 0 18px -4px rgba(255,217,59,.5);
+  }
+  .nominee:nth-child(2) .nominee-rank{
+    background:rgba(200,210,225,.12);
+    border-color:rgba(200,210,225,.4);
+    color:#d8dee8;
+  }
+  .nominee:nth-child(3) .nominee-rank{
+    background:rgba(205,127,50,.14);
+    border-color:rgba(205,127,50,.45);
+    color:#e0965a;
+  }
+
+  .nominee-name{
+    font-weight:600;
+    font-size:15px;
+    color:var(--white);
+    letter-spacing:.02em;
+  }
+
   /* ---------- FOOTER ---------- */
   footer{
     border-top:1px solid rgba(255,255,255,.06);
@@ -411,164 +626,299 @@
     .by-spotty{margin-top:-6px}
     .cta{padding:40px 20px}
     .tooltip{left:10px;right:10px;bottom:10px}
+    .nav-inner{height:58px;padding:0 16px}
+    .nav-link{padding:8px 12px;font-size:13px}
+    .nav-logo{font-size:18px}
   }
 </style>
 </head>
 <body>
 
-<!-- HERO -->
-<header class="hero">
-  <div class="wrap">
-    <div class="server-tag">Сервер NEW TIMES</div>
-
-    <div class="title-row">
-      <div class="logo-ntfest">
-        <span class="nt">NT</span><span class="fest">FEST</span>
-      </div>
-      <div class="by-spotty">by Spotty</div>
-    </div>
-
-    <p class="hero-sub">
-      <b>NT FEST</b> — это церемония награждения игроков сервера <b>NEW TIMES</b>.
-      Каждый игрок может предложить своего участника или свой проект
-      как номинанта одной из премий.
-      <br><br>
-      Все категории премий и как предложить своего участника —
-      <span class="accent">смотрите ниже</span>.
-    </p>
-
-    <div class="divider"></div>
-  </div>
-</header>
-
-<!-- НОМИНАЦИИ -->
-<section class="section" id="nominations">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Категории <span>премий</span></h2>
-      <p>Нажми на «?» у карточки, чтобы узнать, кто достоин этой номинации</p>
-    </div>
-
-    <div class="cards">
-
-      <!-- Игрок года -->
-      <article class="card">
-        <div class="card-top">
-          <span class="card-num">01 / Номинация</span>
-          <button class="help-btn" data-target="t1" aria-label="Описание номинации">?</button>
-        </div>
-        <h3>Игрок года</h3>
-        <p class="short">Главный титул сервера. Тот, кто заслужил быть лучшим.</p>
-        <div class="tooltip" id="t1">
-          Тот человек, который именно по вашему мнению заслуживает иметь титул «Игрок года».
-        </div>
-      </article>
-
-      <!-- Проект года -->
-      <article class="card">
-        <div class="card-top">
-          <span class="card-num">02 / Номинация</span>
-          <button class="help-btn" data-target="t2" aria-label="Описание номинации">?</button>
-        </div>
-        <h3>Проект года</h3>
-        <p class="short">Идея, которая действительно заслуживает внимания.</p>
-        <div class="tooltip" id="t2">
-          Автомобиль / конкурс или другое масштабное мероприятие / воплощённая идея, которая действительно заслуживает внимания и этого титула.
-        </div>
-      </article>
-
-      <!-- Организатор года -->
-      <article class="card">
-        <div class="card-top">
-          <span class="card-num">03 / Номинация</span>
-          <button class="help-btn" data-target="t3" aria-label="Описание номинации">?</button>
-        </div>
-        <h3>Организатор года</h3>
-        <p class="short">Тот, кто двигал движ и собирал людей.</p>
-        <div class="tooltip" id="t3">
-          Человек, который по вашему мнению действительно старался и организовывал множество мероприятий / конкурсов / продвигал идеи.
-        </div>
-      </article>
-
-      <!-- Тюнинг года -->
-      <article class="card">
-        <div class="card-top">
-          <span class="card-num">04 / Номинация</span>
-          <button class="help-btn" data-target="t4" aria-label="Описание номинации">?</button>
-        </div>
-        <h3>Тюнинг года</h3>
-        <p class="short">Лучший проект на системе объектов.</p>
-        <div class="tooltip" id="t4">
-          Самый лучший проект, который получился благодаря системе объектов на автомобили.
-        </div>
-      </article>
-
-      <!-- Винил года -->
-      <article class="card">
-        <div class="card-top">
-          <span class="card-num">05 / Номинация</span>
-          <button class="help-btn" data-target="t5" aria-label="Описание номинации">?</button>
-        </div>
-        <h3>Винил года</h3>
-        <p class="short">Лучший дизайн, который украсил тачку.</p>
-        <div class="tooltip" id="t5">
-          Самый лучший винил по вашему мнению.
-        </div>
-      </article>
-
-      <!-- Мем года -->
-      <article class="card">
-        <div class="card-top">
-          <span class="card-num">06 / Номинация</span>
-          <button class="help-btn" data-target="t6" aria-label="Описание номинации">?</button>
-        </div>
-        <h3>Мем года</h3>
-        <p class="short">Самый завозной чел на проекте.</p>
-        <div class="tooltip" id="t6">
-          Самый завозной чел на проекте.
-        </div>
-      </article>
-
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" data-page="home"><span class="nt">NT</span>FEST</a>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-page="home">Главная</a>
+      <a href="#" class="nav-link" data-page="nominees">Номинанты</a>
     </div>
   </div>
-</section>
+</nav>
 
-<!-- CTA -->
-<section class="wrap">
-  <div class="cta">
-    <h2>Предложить своего <span>номинанта</span> — просто!</h2>
-    <p>Напиши мне ВКонтакте в таком порядке:</p>
+<!-- ==================== ГЛАВНАЯ ==================== -->
+<div class="page active" id="page-home">
 
-    <div class="steps">
-      <div class="step">
-        <div class="step-n">1</div>
-        <p>Номинация, куда ты его предлагаешь</p>
+  <header class="hero">
+    <div class="wrap">
+      <div class="server-tag">Сервер NEW TIMES</div>
+
+      <div class="title-row">
+        <div class="logo-ntfest">
+          <span class="nt">NT</span><span class="fest">FEST</span>
+        </div>
+        <div class="by-spotty">by Spotty</div>
       </div>
-      <div class="step">
-        <div class="step-n">2</div>
-        <p>Ник человека (или ссылка на ВК)</p>
+
+      <p class="hero-sub">
+        <b>NT FEST</b> — это церемония награждения игроков сервера <b>NEW TIMES</b>.
+        Каждый игрок может предложить своего участника или свой проект
+        как номинанта одной из премий.
+        <br><br>
+        Все категории премий и как предложить своего участника —
+        <span class="accent">смотрите ниже</span>.
+      </p>
+
+      <div class="divider"></div>
+    </div>
+  </header>
+
+  <section class="section" id="nominations">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Категории <span>премий</span></h2>
+        <p>Нажми на «?» у карточки, чтобы узнать, кто достоин этой номинации</p>
       </div>
-      <div class="step">
-        <div class="step-n">3</div>
-        <p>Какой проект (винил / тюнинг, если есть — желательно со скрином)</p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-top">
+            <span class="card-num">01 / Номинация</span>
+            <button class="help-btn" data-target="t1" aria-label="Описание номинации">?</button>
+          </div>
+          <h3>Игрок года</h3>
+          <p class="short">Главный титул сервера. Тот, кто заслужил быть лучшим.</p>
+          <div class="tooltip" id="t1">
+            Тот человек, который именно по вашему мнению заслуживает иметь титул «Игрок года».
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-num">02 / Номинация</span>
+            <button class="help-btn" data-target="t2" aria-label="Описание номинации">?</button>
+          </div>
+          <h3>Проект года</h3>
+          <p class="short">Идея, которая действительно заслуживает внимания.</p>
+          <div class="tooltip" id="t2">
+            Автомобиль / конкурс или другое масштабное мероприятие / воплощённая идея, которая действительно заслуживает внимания и этого титула.
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-num">03 / Номинация</span>
+            <button class="help-btn" data-target="t3" aria-label="Описание номинации">?</button>
+          </div>
+          <h3>Организатор года</h3>
+          <p class="short">Тот, кто двигал движ и собирал людей.</p>
+          <div class="tooltip" id="t3">
+            Человек, который по вашему мнению действительно старался и организовывал множество мероприятий / конкурсов / продвигал идеи.
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-num">04 / Номинация</span>
+            <button class="help-btn" data-target="t4" aria-label="Описание номинации">?</button>
+          </div>
+          <h3>Тюнинг года</h3>
+          <p class="short">Лучший проект на системе объектов.</p>
+          <div class="tooltip" id="t4">
+            Самый лучший проект, который получился благодаря системе объектов на автомобили.
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-num">05 / Номинация</span>
+            <button class="help-btn" data-target="t5" aria-label="Описание номинации">?</button>
+          </div>
+          <h3>Винил года</h3>
+          <p class="short">Лучший дизайн, который украсил тачку.</p>
+          <div class="tooltip" id="t5">
+            Самый лучший винил по вашему мнению.
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-num">06 / Номинация</span>
+            <button class="help-btn" data-target="t6" aria-label="Описание номинации">?</button>
+          </div>
+          <h3>Мем года</h3>
+          <p class="short">Самый завозной чел на проекте.</p>
+          <div class="tooltip" id="t6">
+            Самый завозной чел на проекте.
+          </div>
+        </article>
       </div>
     </div>
+  </section>
 
-    <a class="vk-btn" href="https://vk.ru/sadspotty" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M13.16 17.7c-5.36 0-8.65-3.7-8.78-9.85h2.7c.09 4.5 2.15 6.4 3.72 6.79V7.85h2.54v3.66c1.55-.17 3.17-1.94 3.72-3.66h2.54c-.42 2.13-2.18 3.9-3.43 4.58 1.25.55 3.25 2.1 4.02 5.27h-2.8c-.6-1.86-2.09-3.3-4.05-3.5v3.5h-.18z"/></svg>
-      Написать Spotty
-    </a>
+  <section class="wrap">
+    <div class="cta">
+      <h2>Предложить своего <span>номинанта</span> — просто!</h2>
+      <p>Напиши мне ВКонтакте в таком порядке:</p>
 
-    <div class="luck">Удачи!!!</div>
-  </div>
-</section>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <p>Номинация, куда ты его предлагаешь</p>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <p>Ник человека (или ссылка на ВК)</p>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <p>Какой проект (винил / тюнинг, если есть — желательно со скрином)</p>
+        </div>
+      </div>
+
+      <a class="vk-btn" href="https://vk.ru/sadspotty" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M13.16 17.7c-5.36 0-8.65-3.7-8.78-9.85h2.7c.09 4.5 2.15 6.4 3.72 6.79V7.85h2.54v3.66c1.55-.17 3.17-1.94 3.72-3.66h2.54c-.42 2.13-2.18 3.9-3.43 4.58 1.25.55 3.25 2.1 4.02 5.27h-2.8c-.6-1.86-2.09-3.3-4.05-3.5v3.5h-.18z"/></svg>
+        Написать Spotty
+      </a>
+
+      <div class="luck">Удачи!!!</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ==================== НОМИНАНТЫ ==================== -->
+<div class="page" id="page-nominees">
+
+  <header class="nominee-hero">
+    <div class="wrap">
+      <div class="server-tag">Голосование</div>
+      <h1>Будущие <span>номинанты</span></h1>
+      <p>Список игроков, которые были предложены на премии NT FEST. За кого-то из них ты сможешь отдать свой голос.</p>
+    </div>
+  </header>
+
+  <section class="wrap">
+    <div class="categories">
+
+      <!-- ИГРОК ГОДА -->
+      <article class="category">
+        <div class="category-head">
+          <div class="cat-icon">🏆</div>
+          <h3>Игрок года <small>01 / Премия</small></h3>
+        </div>
+        <div class="nominee-list">
+          <div class="nominee"><span class="nominee-rank">1</span><span class="nominee-name">Maloy</span></div>
+          <div class="nominee"><span class="nominee-rank">2</span><span class="nominee-name">MARIK</span></div>
+          <div class="nominee"><span class="nominee-rank">3</span><span class="nominee-name">Melnikov</span></div>
+          <div class="nominee"><span class="nominee-rank">4</span><span class="nominee-name">Domenor</span></div>
+          <div class="nominee"><span class="nominee-rank">5</span><span class="nominee-name">Gagik</span></div>
+          <div class="nominee"><span class="nominee-rank">6</span><span class="nominee-name">Winston</span></div>
+          <div class="nominee"><span class="nominee-rank">7</span><span class="nominee-name">Subaru</span></div>
+        </div>
+      </article>
+
+      <!-- ОРГАНИЗАТОР ГОДА -->
+      <article class="category">
+        <div class="category-head">
+          <div class="cat-icon">🎪</div>
+          <h3>Организатор года <small>02 / Премия</small></h3>
+        </div>
+        <div class="nominee-list">
+          <div class="nominee"><span class="nominee-rank">1</span><span class="nominee-name">Dominator</span></div>
+          <div class="nominee"><span class="nominee-rank">2</span><span class="nominee-name">Domenor</span></div>
+          <div class="nominee"><span class="nominee-rank">3</span><span class="nominee-name">Nekrooha</span></div>
+        </div>
+      </article>
+
+      <!-- ПРОЕКТ ГОДА -->
+      <article class="category">
+        <div class="category-head">
+          <div class="cat-icon">💡</div>
+          <h3>Проект года <small>03 / Премия</small></h3>
+        </div>
+        <div class="nominee-list">
+          <div class="nominee"><span class="nominee-rank">1</span><span class="nominee-name">Nekrooha</span></div>
+          <div class="nominee"><span class="nominee-rank">2</span><span class="nominee-name">Melnikov</span></div>
+          <div class="nominee"><span class="nominee-rank">3</span><span class="nominee-name">Kvar4</span></div>
+          <div class="nominee"><span class="nominee-rank">4</span><span class="nominee-name">Gagik</span></div>
+        </div>
+      </article>
+
+      <!-- ТЮНИНГ ГОДА -->
+      <article class="category">
+        <div class="category-head">
+          <div class="cat-icon">🔧</div>
+          <h3>Тюнинг года <small>04 / Премия</small></h3>
+        </div>
+        <div class="nominee-list">
+          <div class="nominee"><span class="nominee-rank">1</span><span class="nominee-name">Melnikov</span></div>
+          <div class="nominee"><span class="nominee-rank">2</span><span class="nominee-name">Nekrooha</span></div>
+          <div class="nominee"><span class="nominee-rank">3</span><span class="nominee-name">MAJORKA</span></div>
+          <div class="nominee"><span class="nominee-rank">4</span><span class="nominee-name">Gagik</span></div>
+        </div>
+      </article>
+
+      <!-- ВИНИЛ ГОДА -->
+      <article class="category">
+        <div class="category-head">
+          <div class="cat-icon">🎨</div>
+          <h3>Винил года <small>05 / Премия</small></h3>
+        </div>
+        <div class="nominee-list">
+          <div class="nominee"><span class="nominee-rank">1</span><span class="nominee-name">Melnikov</span></div>
+          <div class="nominee"><span class="nominee-rank">2</span><span class="nominee-name">Nekrooha</span></div>
+          <div class="nominee"><span class="nominee-rank">3</span><span class="nominee-name">Aquamarine</span></div>
+        </div>
+      </article>
+
+      <!-- МЕМ ГОДА -->
+      <article class="category">
+        <div class="category-head">
+          <div class="cat-icon">😂</div>
+          <h3>Мем года <small>06 / Премия</small></h3>
+        </div>
+        <div class="nominee-list">
+          <div class="nominee"><span class="nominee-rank">1</span><span class="nominee-name">Melnikov</span></div>
+          <div class="nominee"><span class="nominee-rank">2</span><span class="nominee-name">Daun</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</div>
 
 <footer>
   <span class="nt">NT FEST</span> · NEW TIMES · by Spotty
 </footer>
 
 <script>
-  // Открытие/закрытие подсказок у карточек
+  // ---------- Переключение страниц ----------
+  const pageLinks = document.querySelectorAll('[data-page]');
+
+  function switchPage(name){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + name);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.nav-link').forEach(l => {
+      l.classList.toggle('active', l.dataset.page === name);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  pageLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchPage(link.dataset.page);
+    });
+  });
+
+  // поддержка hash в URL (#nominees)
+  if (location.hash === '#nominees') switchPage('nominees');
+
+  // ---------- Тултипы ----------
   const buttons = document.querySelectorAll('.help-btn');
 
   buttons.forEach(btn => {
@@ -577,20 +927,16 @@
       const tip = document.getElementById(btn.dataset.target);
       const isOpen = tip.classList.contains('show');
 
-      // закрыть все
       document.querySelectorAll('.tooltip').forEach(t => t.classList.remove('show'));
 
-      // открыть нужный, если был закрыт
       if (!isOpen) tip.classList.add('show');
     });
   });
 
-  // клик вне — закрыть все
   document.addEventListener('click', () => {
     document.querySelectorAll('.tooltip').forEach(t => t.classList.remove('show'));
   });
 
-  // клик по самой подсказке не закрывает её
   document.querySelectorAll('.tooltip').forEach(t => {
     t.addEventListener('click', e => e.stopPropagation());
   });
